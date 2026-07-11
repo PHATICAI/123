@@ -12,7 +12,12 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 30
     refresh_token_days: int = 30
-    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://123vendido.site",
+        "https://www.123vendido.site",
+    ]
     model_config = SettingsConfigDict(env_file=".env", env_prefix="VENDIDO_", extra="ignore")
 
 @lru_cache
